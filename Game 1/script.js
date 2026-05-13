@@ -6,7 +6,8 @@ const nodes = {
         title: "Sleep",
         content: "Do you want to sleep?",
         yes: "Sleep",
-        no: "Stay awake"
+        no: "Stay awake",
+        image: "https://example.com/image.jpg",
     },
 
     Sleep: {
@@ -34,7 +35,7 @@ const nodes = {
         title: "Look around",
         content: "You decided to leave the town, and find a cave. Do you want to enter the cave?",
         yes: "go inside the cave",
-        no: "1"
+        no: "go no where"
     },
 
     "go inside the shop": {
@@ -57,7 +58,7 @@ const nodes = {
         no: " Wake up",
         },
 
-        1: {
+        "go no where": {
         title: "Game over",
         content: "You decided to wake up because the dream wasn't to exciting and you got bored."
         },
@@ -69,12 +70,12 @@ const nodes = {
 
         "buy": {
         title: "Game over",
-        content: "When you try the item, you realize you have no money, and for wasting the shop keeps time, he tears you limb from limb and the other residents in the town help."
+        content: "When you try the item, you realize you have no money, and for wasting the shop keeps time, he kills you in a horrifying fashion."
 
         },
         "steal": {
         title: "Game over",
-        content: "When you try to steal the item, the shop keeper catches you and for stealing, he tears you limb from limb and the other residents in the town help."
+        content: "When you try to steal the item, the shop keeper catches you and for stealing, he starts beating you to death."
         },
 
         "go inside the library": {
@@ -107,7 +108,7 @@ const nodes = {
 
     "make a lot of noise": {
         title: "Game over",
-        content: "You decided to make alot of noise, alerting everyone in the villiage and they come into the library and start feasting with your corpse as decoration."
+        content: "You decided to make alot of noise, alerting everyone in the villiage and they come into the library and tear your mouth off to make sure you stay silent from now on."
     },
 
     "check it out": {
@@ -173,7 +174,7 @@ const nodes = {
 
     "throw the substance": {
         title: "Threw the substance, Game over",
-        content: "You decided to throw the substance at the villiger, you hit him and you both stand their for a good minute while it does nothing, thene you are eaten.",
+        content: "You decided to throw the substance at the villiger, you hit him and you both stand their for a good minute while it does nothing, then he drowns you in a near by river.",
         
     },
     "sneek around him": {
@@ -219,7 +220,7 @@ const nodes = {
 
     "ring the bell": {
         title: "Rang the bell, Game over",
-    content: "You decided to ring the bell, you ring it and alert everyone in the town and they come into the house and start using the substance to burn you and they turn you into the new rug out side the door.",
+    content: "You decided to ring the bell, after you rung the bell the villigers start to rush towards you and they all start beating you to death.",
     },
     
     "destroy it with the substance": {
@@ -298,7 +299,7 @@ const nodes = {
 
     "throw it away": {
         title: "Throw it away, game over",
-        content: "You decided to throw it away, you throw the substance away into the river, turning the river black, while walking away you become slower and slower abd eventually you get pulled into the river like a black hole and never escape."
+        content: "You decided to throw it away, you throw the substance away into the river, turning the river black, while walking away you become slower and slower and eventually you get pulled into the river like a black hole and never escape."
     },
 
     "go to the new city": {
@@ -326,8 +327,9 @@ const contentEl = document.getElementById("content");
 
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
-
+const restartBtn = document.getElementById("restartBtn");
 // ----- LOAD NODE -----
+
 
 function loadNode(nodeKey) {
     const node = nodes[nodeKey];
@@ -336,10 +338,33 @@ function loadNode(nodeKey) {
     titleEl.textContent = node.title;
     contentEl.textContent = node.content;
 
-    
-yesBtn.style.display = node.yes ? "inline-block" : "none";
-    noBtn.style.display = node.no ? "inline-block" : "none";
+// ✅ IMAGE HANDLING
+    if (node.image) {
+        imageEl.src = node.image;
+        imageEl.style.display = "block";
+    } else {
+        imageEl.style.display = "none";
+    }
 
+    
+
+yesBtn.style.display = node.yes ? "inline-block" : "none";
+noBtn.style.display = node.no ? "inline-block" : "none";
+
+
+let imageEl = document.getElementById("sceneImage");
+
+// Set image from a URL
+
+
+// ✅ change button labels to match choice text
+if (node.yes) {
+    yesBtn.textContent = node.yes;
+}
+
+if (node.no) {
+    noBtn.textContent = node.no;
+}
 }
 
 // ----- BUTTON HANDLERS -----
@@ -357,6 +382,12 @@ noBtn.addEventListener("click", () => {
         loadNode(next);
     }
 });
+
+// ✅ RESTART BUTTON
+restartBtn.addEventListener("click", () => {
+    loadNode("start"); // go back to beginning
+});
+
 
 // ✅ START GAME
 loadNode(currentNode);

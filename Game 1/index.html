@@ -1,78 +1,100 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>sleep</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f2f4f7;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+<meta charset="UTF-8">
+<title>sleep</title>
 
-        .slide {
-            width: 800px;
-            min-height: 450px;
-            background: white;
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #050505; /* dark background */
+        color: #ffffff; /* white text */
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
-            padding: 60px;
-            border-radius: 12px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+    .slide {
+        width: 800px;
 
-        .title {
-            font-size: 2.6rem;
-            margin-bottom: 30px;
-        }
+        min-height: 450px;
 
-        .content {
-            font-size: 1.3rem;
-            margin-bottom: 50px;
-        }
+        background: #111111; /* dark card */
 
-        .buttons {
+        padding: 60px;
+        border-radius: 12px;
 
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-        }
+        box-shadow: 0 12px 30px rgba(0,0,0,0.6);
 
-        button {
-            padding: 16px 40px;
-            font-size: 1.1rem;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            color: white;
-        }
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
 
-        .yes { background: #28a745; }
-        .no  { background: #dc3545; }
-    </style>
+    .title {
+        font-size: 2.6rem;
+        margin-bottom: 30px;
+        color: #ffffff; /* white text */
+    }
+
+    .content {
+        font-size: 1.3rem;
+        margin-bottom: 50px;
+        color: #ffffff; /* white text */
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    button {
+        padding: 16px 40px;
+        font-size: 1.1rem;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+
+        background-color: #ffffff; /* white button */
+
+       color: #000000; /* black text */
+    }
+
+    button:hover {
+        background-color: #e6e6e6;
+        color: #000000;
+    }
+</style>
 </head>
+
 <body>
 
-    <div class="slide">
+<div class="slide">
 
-        <div class="title" id="title">sleep</div>
-        <div class="content" id="content">content</div>
+    <div class="title" id="title">sleep</div>
+    <div class="content" id="content">content</div>
+    
+<img id="sceneImage" src="" alt="Scene Image" style="width: 300px; display:block; margin:10px auto;">
 
-        <div class="buttons">
-            <button class="yes" id="yesBtn">Yes</button>
-            <button class="no" id="noBtn">No</button>
-        </div>
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
     </div>
 
-    <!-- ✅ SCRIPT LOADS AFTER HTML -->
-    <script src="script.js"></script>
+<!-- ✅ NEW START OVER BUTTON -->
+<div style="margin-top: 20px;">
+    <button id="restartBtn">Start Over</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
